@@ -1,0 +1,72 @@
+.homeContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    min-height: calc(100vh - 80px); /* Adjust based on header height */
+}
+
+.welcomeMessage {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+}
+
+.timerControls {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+.formGroup {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.formGroup label {
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.formGroup select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--card-background);
+    color: var(--text-color);
+    font-size: 1em;
+}
+
+.activeTimer {
+    margin-top: 20px;
+    font-size: 1.2em;
+    color: var(--primary-color);
+}
+
+.actionButton {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1em;
+    margin-top: 10px;
+}
+
+.logoutButton {
+    margin-top: 40px;
+    background-color: var(--secondary-color);
+}
+
+.logoutButton:hover {
+    background-color: #5a6268;
+}

@@ -1,0 +1,159 @@
+:root {
+    /* Light Mode - Sandy Tones */
+    --background-color: #fdf5e6; /* Old Lace */
+    --text-color: #4a4a4a; /* Darker grey for readability */
+    --primary-color: #a0522d; /* Sienna, a warm brown */
+    --secondary-color: #deb887; /* BurlyWood */
+    --border-color: #d2b48c; /* Tan */
+    --card-background: #fffaf0; /* Floral White */
+    --header-background: #f5deb3; /* Wheat */
+    --active-link-color: #a78bfa; /* Soft purple for active link */
+    --button-text-color: #f8f8f8; /* Off-white for button text */
+}
+
+:root.dark {
+    /* Dark Mode - YouTube Night Mode inspired */
+    --background-color: #181818; /* Dark grey */
+    --text-color: #f1f1f1; /* Light grey */
+    --primary-color: #a78bfa; /* Soft purple for primary color in dark mode */
+    --secondary-color: #aaaaaa; /* Muted grey */
+    --border-color: #303030; /* Darker grey */
+    --card-background: #282828; /* Slightly lighter dark grey */
+    --header-background: #202020; /* Even darker grey */
+    --active-link-color: #a78bfa; /* Soft purple for active link */
+    --button-text-color: #f1f1f1; /* Light grey for button text */
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 16px; /* Slightly increased base font size */
+    font-weight: 400; /* Default font weight */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600; /* Make headings bolder */
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+        monospace;
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: var(--header-background);
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    position: sticky; /* Make header sticky */
+    top: 0;
+    z-index: 1000; /* Ensure header stays on top */
+}
+
+header .welcomeMessage {
+    color: var(--text-color);
+    font-weight: 500;
+    margin-right: auto; /* Pushes nav to the right */
+}
+
+header nav {
+    display: flex;
+    gap: 15px;
+    align-items: center; /* Align items vertically in nav */
+}
+
+header nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-weight: 500; /* Slightly bolder navigation links */
+}
+
+header nav a:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+header nav a.active {
+    background-color: var(--active-link-color); /* Soft purple */
+    color: var(--button-text-color); /* Use off-white for active link text */
+}
+
+main {
+    flex-grow: 1;
+    padding: 20px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: var(--primary-color);
+    color: var(--button-text-color); /* Use off-white for button text */
+    transition: background-color 0.3s ease;
+    font-weight: 500; /* Slightly bolder button text */
+}
+
+button:hover {
+    background-color: var(--primary-color);
+    filter: brightness(1.1);
+}
+
+button:disabled {
+    background-color: var(--secondary-color);
+    cursor: not-allowed;
+    filter: brightness(0.8);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+textarea,
+select {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--card-background);
+    color: var(--text-color);
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 1em; /* Ensure input font size matches body */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th,
+table td {
+    border: 1px solid var(--border-color);
+    padding: 8px;
+    text-align: left;
+}
+
+table th {
+    background-color: var(--header-background);
+    font-weight: 600; /* Bolder table headers */
+}
