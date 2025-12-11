@@ -17,7 +17,7 @@ app.use('/api/time-entries', timeEntryRoutes);
 app.use('/api/admin', adminRoutes); // Use admin routes
 
 const PORT = process.env.PORT || 5000;
-const MONGO_URI = 'mongodb+srv://mininFrontend:passtime@cluster0.qeyqy8j.mongodb.net/?appName=Cluster0';
+const MONGO_URI = process.env.MONGO_URI;
 
 mongoose
 	.connect(MONGO_URI)

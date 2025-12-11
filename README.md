@@ -1,106 +1,118 @@
-# Приложение для отслеживания времени на React + Vite
+# React + Vite Time Tracker Application
 
-Этот проект представляет собой приложение для отслеживания времени, созданное с использованием React, Redux, React Router на фронтенде и Express.js с MongoDB на бэкенде.
+This project is a time tracker application built with React, Redux, React Router on the frontend, and Express.js with MongoDB on the backend.
 
-## Начало работы
+## Getting Started
 
-Следуйте этим инструкциям, чтобы настроить и запустить проект локально.
+Follow these instructions to set up and run the project locally.
 
-### Предварительные требования
+### Prerequisites
 
-Перед началом убедитесь, что у вас установлено следующее:
+Before you begin, ensure you have the following installed:
 
-*   **Node.js** (рекомендуется версия LTS)
-*   **npm** (менеджер пакетов Node, обычно поставляется с Node.js)
-*   **MongoDB** (Community Server или облачный сервис, такой как MongoDB Atlas)
+*   **Node.js** (LTS version recommended)
+*   **npm** (Node Package Manager, usually comes with Node.js)
+*   **MongoDB** (Community Server or a cloud service like MongoDB Atlas)
 
-### 1. Клонирование репозитория (если еще не сделано)
+### 1. Clone the Repository (if not already done)
 
 ```bash
-git clone <адрес-вашего-репозитория>
+git clone <your-repository-url>
 cd timetracker
 ```
 
-### 2. Установка зависимостей
+### 2. Install Dependencies
 
-Вам необходимо установить зависимости как для фронтенда, так и для бэкенда.
+You need to install dependencies for both the frontend and the backend.
 
-#### Зависимости фронтенда
+#### Frontend Dependencies
 
-Перейдите в корневую директорию проекта (`E:/timetracker/`) и установите:
+Navigate to the project root directory (`E:/timetracker/`) and install:
 
 ```bash
 npm install
 ```
 
-#### Зависимости бэкенда
+#### Backend Dependencies
 
-Перейдите в директорию бэкенда (`E:/timetracker/backend/`) и установите:
+Navigate to the backend directory (`E:/timetracker/backend/`) and install:
 
 ```bash
 cd backend
 npm install
-cd .. # Вернуться в корневую директорию проекта
+cd .. # Go back to the project root
 ```
 
-### 3. Настройка MongoDB
+### 3. MongoDB Setup
 
-Бэкенд подключается к базе данных MongoDB. URI подключения жестко прописан в `backend/src/index.js`.
+The backend connects to a MongoDB database. The connection URI is hardcoded in `backend/src/index.js`.
 
-**URI подключения:**
+**Connection URI:**
 `mongodb+srv://mininFrontend:passtime@cluster0.qeyqy8j.mongodb.net/?appName=Cluster0`
 
-Если вы хотите использовать другую базу данных, обновите константу `MONGO_URI` в `backend/src/index.js`.
+If you wish to use a different database, update the `MONGO_URI` constant in `backend/src/index.js`.
 
-### 4. Запуск бэкенд-сервера
+### 4. Running the Backend Server
 
-Чтобы запустить бэкенд-сервер, откройте **новый терминал** и выполните следующую команду из **корневой директории проекта** (`E:/timetracker/`):
+To start the backend server, open a **new terminal** and run the following command from the **project root directory** (`E:/timetracker/`):
 
 ```bash
 npm run backend-dev
 ```
 
-Вы должны увидеть сообщения, указывающие, что сервер запущен на порту 5000 и подключен к MongoDB.
+You should see messages indicating that the server is running on port 5000 and connected to MongoDB.
 
-### 5. Запуск фронтенд-приложения
+### 5. Running the Frontend Application
 
-Чтобы запустить фронтенд-приложение, откройте **еще один новый терминал** и выполните следующую команду из **корневой директории проекта** (`E:/timetracker/`):
+To start the frontend application, open **another new terminal** and run the following command from the **project root directory** (`E:/timetracker/`):
 
 ```bash
 npm run dev
 ```
 
-Приложение обычно откроется в вашем браузере по адресу `http://localhost:5174`.
+The application will typically open in your browser at `http://localhost:5174`.
 
-### 6. Настройка пользователя-администратора
+### 6. Setting up an Admin User
 
-В демонстрационных целях пользователь-администратор может быть создан или ему может быть назначена роль 'admin'.
+For demonstration purposes, an admin user can be created or assigned the 'admin' role.
 
-#### Вариант A: Регистрация в качестве администратора (для первоначальной настройки)
+#### Option A: Register as Admin (for initial setup)
 
-1.  Перейдите на страницу регистрации (`/auth`).
-2.  Зарегистрируйтесь с `email: admin` и `password: admin`.
-    *   **Примечание:** Тип поля ввода email на фронтенде динамически устанавливается в 'text' во время входа, чтобы разрешить неформатные адреса, такие как 'admin'.
-3.  После успешной регистрации вы войдете в систему как администратор.
+1.  Go to the registration page (`/auth`).
+2.  Register with `email: admin` and `password: admin`.
+    *   **Note:** The frontend's email input type is dynamically set to 'text' during login to allow non-email formats like 'admin'.
+3.  After successful registration, you will be logged in as an admin.
 
-#### Вариант B: Назначение роли администратора существующему пользователю
+#### Option B: Assign Admin Role to an Existing User
 
-Если у вас есть существующий пользователь (например, `admin@admin.ru`), вы можете вручную обновить его роль в MongoDB:
+If you have an existing user (e.g., `admin@admin.ru`), you can manually update their role in MongoDB:
 
-1.  Подключитесь к вашей базе данных MongoDB с помощью такого инструмента, как MongoDB Compass или MongoDB Shell.
-2.  Перейдите к коллекции `users`.
-3.  Найдите документ пользователя с email `admin@admin.ru`.
-4.  Обновите поле `role` этого пользователя на `'admin'`.
-    *   **Пример для MongoDB Shell:**
+1.  Connect to your MongoDB database using a tool like MongoDB Compass or MongoDB Shell.
+2.  Navigate to the `users` collection.
+3.  Find the user document with the email `admin@admin.ru`.
+4.  Update the `role` field of this user to `'admin'`.
+    *   **MongoDB Shell example:**
         ```javascript
         db.users.updateOne(
            { email: "admin@admin.ru" },
            { $set: { role: "admin" } }
         )
         ```
-5.  После обновления войдите в систему с учетными данными этого пользователя. Фронтенд получит обновленную роль при входе.
+5.  After updating, log in with this user's credentials. The frontend will fetch the updated role upon login.
 
-### 7. Доступ к панели администратора
+### 7. Accessing the Admin Panel
 
-После входа в систему в качестве пользователя с ролью 'admin' в панели навигации появится ссылка "Admin Panel".
+Once logged in as a user with the 'admin' role, a "Admin Panel" link will appear in the navigation bar.
 
+---
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
